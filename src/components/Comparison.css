@@ -1,0 +1,123 @@
+.comparison-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.comparison-headline {
+  font-family: var(--font-family);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+}
+
+/* Table */
+.comparison-table {
+  max-width: 900px;
+  margin: 0 auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid var(--color-border);
+  transition: background 0.2s ease;
+}
+
+.comparison-row:last-child {
+  border-bottom: none;
+}
+
+.comparison-row:not(.comparison-row--header):hover {
+  background: var(--color-surface-hover);
+}
+
+/* Header row */
+.comparison-row--header {
+  background: rgba(255,255,255,0.02);
+}
+
+.comparison-row--header .comparison-cell {
+  padding: 1rem 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Cells */
+.comparison-cell {
+  padding: 1rem 1.5rem;
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  line-height: 1.5;
+}
+
+.comparison-cell--label {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  border-right: 1px solid var(--color-border);
+}
+
+.comparison-cell--old {
+  color: var(--color-text-tertiary);
+  border-right: 1px solid var(--color-border);
+}
+
+.comparison-cell--new {
+  color: var(--color-text-primary);
+  background: rgba(139, 92, 246, 0.04);
+  font-weight: 500;
+}
+
+.comparison-row--header .comparison-cell--new {
+  font-size: 0.8rem;
+}
+
+/* Icons */
+.comparison-icon {
+  flex-shrink: 0;
+}
+
+.comparison-icon--x {
+  color: #555;
+}
+
+.comparison-icon--check {
+  color: #8B5CF6;
+}
+
+@media (max-width: 700px) {
+  .comparison-row {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-cell--label {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    font-size: 0.8rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .comparison-cell--old {
+    border-right: none;
+  }
+
+  .comparison-cell--new {
+    border-top: 1px solid rgba(139,92,246,0.2);
+  }
+
+  .comparison-row--header {
+    display: none;
+  }
+}
