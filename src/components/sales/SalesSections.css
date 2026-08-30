@@ -1,0 +1,263 @@
+/* ─── StaffingProblem ───────────────────────────────────────────
+   Section 2: Your pipeline is the bottleneck — not your recruiters.
+   ─────────────────────────────────────────────────────────────── */
+
+.sp {
+  padding: var(--space-32) var(--space-8);
+  position: relative;
+}
+
+.sp__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.sp__header {
+  text-align: center;
+  margin-bottom: var(--space-16);
+}
+
+.sp__headline {
+  font-size: var(--font-size-5xl);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+.sp__headline em {
+  font-style: normal;
+  background: linear-gradient(135deg, #ea580c, #8B5CF6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sp__sub {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+.sp__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+.sp__card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.sp__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(234,88,12,0.4), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.sp__card:hover {
+  border-color: rgba(234, 88, 12, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 30px rgba(234,88,12,0.06);
+}
+
+.sp__card:hover::before {
+  opacity: 1;
+}
+
+.sp__icon {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-4);
+  display: block;
+}
+
+.sp__card-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-3);
+  line-height: 1.3;
+}
+
+.sp__card-body {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .sp__cards {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .sp__headline {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .sp {
+    padding: var(--space-24) var(--space-4);
+  }
+
+  .sp__headline {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+
+/* ─── PipelineArchitecture ──────────────────────────────────────
+   Section 3 + 4: Opportunity → 6-Stage System
+   ─────────────────────────────────────────────────────────────── */
+
+.pa {
+  padding: var(--space-32) var(--space-8);
+  position: relative;
+}
+
+.pa__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.pa__header {
+  text-align: center;
+  margin-bottom: var(--space-16);
+}
+
+.pa__headline {
+  font-size: var(--font-size-5xl);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  margin: var(--space-4) 0 var(--space-6);
+}
+
+.pa__headline em {
+  font-style: normal;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pa__sub {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+.pa__stages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  position: relative;
+}
+
+.pa__stage {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-6) var(--space-8);
+  position: relative;
+  transition: all var(--transition-normal);
+}
+
+.pa__stage:hover {
+  border-color: rgba(139, 92, 246, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.08);
+}
+
+.pa__stage-num {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #8B5CF6;
+  margin-bottom: var(--space-3);
+}
+
+.pa__stage-icon {
+  font-size: 1.4rem;
+  margin-bottom: var(--space-3);
+  display: block;
+}
+
+.pa__stage-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.pa__stage-body {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.pa__stage-connector {
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  color: var(--color-text-tertiary);
+  font-size: 0.75rem;
+}
+
+.pa__stage:nth-child(3) .pa__stage-connector,
+.pa__stage:nth-child(6) .pa__stage-connector {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .pa__stages {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .pa__stage-connector {
+    display: none !important;
+  }
+
+  .pa__headline {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .pa {
+    padding: var(--space-24) var(--space-4);
+  }
+
+  .pa__headline {
+    font-size: var(--font-size-3xl);
+  }
+}
