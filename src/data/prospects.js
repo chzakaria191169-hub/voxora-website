@@ -27,7 +27,22 @@
 /** @type {Object.<string, Prospect>} */
 export const PROSPECTS = {
 
+  // ─── الرابط الثابت الدائم ─────────────────────────────────
+  // voxora.agency/client ← هذا الرابط لا يتغير أبداً
+  // فقط البيانات بداخله تتغير عند كل عميل جديد
+  'client': {
+    slug:        'client',
+    company:     'BuildRight Staffing',
+    firstName:   'John',
+    city:        'Denver',
+    state:       'CO',
+    services:    ['Electricians', 'Welders', 'Plumbers', 'HVAC Technicians'],
+    targetMarket: 'Commercial construction & industrial contractors across Colorado',
+    industry:    'Skilled Trades Staffing',
+  },
+
   'buildright-staffing': {
+
     slug:        'buildright-staffing',
     company:     'BuildRight Staffing',
     firstName:   'John',
